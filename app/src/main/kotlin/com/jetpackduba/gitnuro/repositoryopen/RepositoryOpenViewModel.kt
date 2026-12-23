@@ -135,6 +135,7 @@ class RepositoryOpenViewModel @Inject constructor(
     private val getCommitFromHashUseCase: GetCommitFromHashUseCase,
     private val fetchAllUseCase: FetchAllBranchUseCase,
     private val stashChangesUseCase: StashChangesUseCase,
+    private val stashStagedOrAllUseCase: StashStagedOrAllUseCase,
     private val openRepositoryInTerminalGitAction: OpenRepositoryInTerminalGitAction,
     private val isBranchMergedUseCase: IsBranchMergedUseCase,
 ) : IVerticalSplitPaneConfig by verticalSplitPaneConfig,
@@ -718,7 +719,10 @@ class RepositoryOpenViewModel @Inject constructor(
 
     fun fetchAll() = fetchAllUseCase()
 
-    fun stash() = stashChangesUseCase(null)
+    /** Stashes the staged changes, or every change if nothing is staged */
+    fun stash() = stashStagedOrAllUseCase(null)
+
+    fun stashAll() = stashChangesUseCase(null)
 
     fun popStash() = popStashUseCase(null)
 

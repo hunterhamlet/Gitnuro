@@ -6,6 +6,7 @@ import com.jetpackduba.gitnuro.app.generated.resources.stash
 import com.jetpackduba.gitnuro.app.generated.resources.stash_with_message_dialog_action
 import com.jetpackduba.gitnuro.app.generated.resources.stash_with_message_dialog_subtitle
 import com.jetpackduba.gitnuro.app.generated.resources.stash_with_message_dialog_title
+import com.jetpackduba.gitnuro.app.generated.resources.stash_with_message_dialog_subtitle_paths
 import com.jetpackduba.gitnuro.ui.dialogs.base.SingleTextFieldDialog
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -13,6 +14,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun StashWithMessageDialog(
     viewModel: StashWithMessageViewModel,
+    paths: List<String>?,
     onDismiss: () -> Unit,
 ) {
     var field by remember { mutableStateOf("") }
@@ -20,14 +22,18 @@ fun StashWithMessageDialog(
     SingleTextFieldDialog(
         icon = painterResource(Res.drawable.stash),
         title = stringResource(Res.string.stash_with_message_dialog_title),
-        subtitle = stringResource(Res.string.stash_with_message_dialog_subtitle),
+        subtitle = if (paths == null)
+            stringResource(Res.string.stash_with_message_dialog_subtitle)
+        else
+            stringResource(Res.string.stash_with_message_dialog_subtitle_paths, paths.count()),
         value = field,
         onValueChange = { field = it },
-        isPrimaryActionEnabled = field.isNotBlank(),
+        // When stashing specific paths the message is optional, Git's default one is used if blank
+        isPrimaryActionEnabled = paths != null || field.isNotBlank(),
         primaryActionText = stringResource(Res.string.stash_with_message_dialog_action),
         onDismiss = onDismiss,
         onPrimaryActionClicked = {
-            viewModel.stash(field)
+            viewModel.stash(field, paths)
             onDismiss()
         },
     )

@@ -45,7 +45,7 @@
     <string name="menu_branch">Branch</string>
     <string name="menu_branch_tooltip">Create a new branch</string>
     <string name="menu_stash">Stash</string>
-    <string name="menu_stash_tooltip">Stash uncommitted changes</string>
+    <string name="menu_stash_tooltip">Stash staged changes (or every change if nothing is staged)</string>
     <string name="menu_stash_tooltip_disabled">Change some files to be able to stash them</string>
     <string name="menu_pop_stash">Pop stash</string>
     <string name="menu_pop_stash_tooltip">Pop the last stash</string>
@@ -401,4 +401,11 @@
     <!-- Base user password dialog -->
     <string name="user_password_dialog_label_username">Username</string>
     <string name="user_password_dialog_label_password">Password</string>
+    <!-- Fork: partial stash -->
+    <string name="status_entries_context_menu_stash_file">Stash file changes</string>
+    <string name="status_entries_context_menu_stash_multiple_files">Stash %1$s files</string>
+    <string name="status_dir_entries_context_menu_stash_changes">Stash changes in the directory</string>
+    <string name="stash_with_message_dialog_subtitle_paths">Stash only the selected changes (%1$s). The message is optional</string>
+    <string name="error_stash_staged_changes_overlap">Some files have staged and unstaged changes on the same lines, stash them all or stage/unstage those changes first: %1$s</string>
+    <string name="stash_context_menu_stash_all">Stash all changes, staged or not</string>
 </resources>

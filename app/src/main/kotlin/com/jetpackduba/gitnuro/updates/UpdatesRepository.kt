@@ -28,13 +28,17 @@ class UpdatesRepository @Inject constructor(
         while (currentCoroutineContext().isActive) {
             printLog(TAG, "Checking for new updates in ${AppConstants.VERSION_CHECK_URL}")
 
-            val latestReleaseJson = httpClient
-                .get(AppConstants.VERSION_CHECK_URL)
-                .body<String>()
+            // A missing or invalid file (e.g. 404 before it is pushed) must not break the app
+            val update = runCatching {
+                val latestReleaseJson = httpClient
+                    .get(AppConstants.VERSION_CHECK_URL)
+                    .body<String>()
 
-            val update = updateJson.decodeFromString<Update?>(latestReleaseJson)
+                updateJson.decodeFromString<Update?>(latestReleaseJson)
+            }.onFailure { printLog(TAG, "Update check failed: ${it.message}") }
+                .getOrNull()
 
-            if (update != null && update.appCode > AppConstants.APP_VERSION_CODE) {
+            if (update != null && update.appCode > AppConstants.FORK_VERSION_CODE) {
                 emit(update)
             }
 

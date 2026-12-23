@@ -121,7 +121,7 @@ fun RepositoryOpenPage(
                         )
                         .fillMaxWidth(),
                     onCreateBranch = { onNavigate(Screen.BranchCreate(null)) },
-                    onStashWithMessage = { onNavigate(Screen.StashWithMessage) },
+                    onStashWithMessage = { onNavigate(Screen.StashWithMessage()) },
                     onOpenAnotherRepository = { onOpenAnotherRepository(it) },
                     onOpenAnotherRepositoryFromPicker = {
                         val repoToOpen = repositoryOpenViewModel.openDirectoryPicker()
@@ -372,6 +372,7 @@ fun MainContentView(
                     StatusPane(
                         statusState = statusState,
                         onAction = { viewModel.onAction(it) },
+                        onStashPaths = { onNavigate(Screen.StashWithMessage(it)) },
                         onBlameFile = { viewModel.blameFile(it) },
                         onHistoryFile = { viewModel.fileHistory(it) }
                     )

@@ -21,9 +21,17 @@ object AppConstants {
     const val APP_NAME = "Gitnuro"
     const val APP_DESCRIPTION =
         "Gitnuro is a Git client that allows you to manage multiple repositories with a modern experience and live visual representation of your repositories' state."
-    const val APP_VERSION = "2.1"
+    const val APP_VERSION = "1.0.0-alpha" // Fork version, based on upstream Gitnuro 2.1
+
+    // Upstream version code. Keep it in sync with upstream: it drives the settings migrations (MigrationsManager)
     const val APP_VERSION_CODE = 29
-    const val VERSION_CHECK_URL = "https://raw.githubusercontent.com/JetpackDuba/Gitnuro/main/latest.json"
+
+    // Fork version code, compared with latest-fork.json to notify about new fork releases
+    const val FORK_VERSION_CODE = 1
+    const val REPOSITORY_URL = "https://github.com/hunterhamlet/Gitnuro"
+
+    // Fork: uses its own file so merges from upstream do not conflict with latest.json
+    const val VERSION_CHECK_URL = "https://raw.githubusercontent.com/hunterhamlet/Gitnuro/main/latest-fork.json"
 }
 
 

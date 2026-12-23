@@ -26,6 +26,9 @@ data class HookRejectionError(val hookName: String, val message: String): GitErr
 
 sealed interface StashChangesError: GitError {
     data object NoDataToStash: StashChangesError
+
+    /** Stashing only staged changes would lose unstaged changes made on the same lines of these files */
+    data class StagedChangesOverlap(val paths: List<String>): StashChangesError
 }
 
 sealed interface FSWatchError: AppError {

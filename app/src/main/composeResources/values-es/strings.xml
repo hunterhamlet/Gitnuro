@@ -45,7 +45,7 @@
     <string name="menu_branch">Rama</string>
     <string name="menu_branch_tooltip">Crear una nueva rama</string>
     <string name="menu_stash">Guardar</string>
-    <string name="menu_stash_tooltip">Guarda los cambios pendientes de commit</string>
+    <string name="menu_stash_tooltip">Guarda en stash lo que está en stage (o todos los cambios si no hay nada en stage)</string>
     <string name="menu_stash_tooltip_disabled">Modifica algunos ficheros para poder hacer un guardado de cambios</string>
     <string name="menu_pop_stash">Recuperar</string>
     <string name="menu_pop_stash_tooltip">Recuperar los últimos cambios guardados</string>
@@ -400,4 +400,11 @@
     <!-- Base user password dialog -->
     <string name="user_password_dialog_label_username">Usuario</string>
     <string name="user_password_dialog_label_password">Contraseña</string>
+    <!-- Fork: partial stash -->
+    <string name="status_entries_context_menu_stash_file">Guardar cambios del fichero en stash</string>
+    <string name="status_entries_context_menu_stash_multiple_files">Guardar %1$s ficheros en stash</string>
+    <string name="status_dir_entries_context_menu_stash_changes">Guardar cambios del directorio en stash</string>
+    <string name="stash_with_message_dialog_subtitle_paths">Guarda en stash solo los cambios seleccionados (%1$s). El mensaje es opcional</string>
+    <string name="error_stash_staged_changes_overlap">Algunos ficheros tienen cambios en stage y sin stage en las mismas líneas. Guarda todo en stash o mueve esos cambios a stage o fuera de él primero: %1$s</string>
+    <string name="stash_context_menu_stash_all">Guardar todos los cambios, en stage o no</string>
 </resources>
