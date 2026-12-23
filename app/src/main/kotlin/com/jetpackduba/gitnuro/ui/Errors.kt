@@ -10,6 +10,7 @@ import com.jetpackduba.gitnuro.app.generated.resources.error_open_repository_pat
 import com.jetpackduba.gitnuro.app.generated.resources.error_open_repository_repo_not_found
 import com.jetpackduba.gitnuro.app.generated.resources.error_open_repository_repository_load
 import com.jetpackduba.gitnuro.app.generated.resources.error_repository_path_not_set
+import com.jetpackduba.gitnuro.app.generated.resources.error_stash_staged_changes_overlap
 import com.jetpackduba.gitnuro.app.generated.resources.error_repository_read_error
 import com.jetpackduba.gitnuro.app.generated.resources.error_sign_ssh_key_not_found
 import com.jetpackduba.gitnuro.app.generated.resources.error_stash_no_data
@@ -30,6 +31,10 @@ fun AppError.getErrorText(): String {
         is RepositoryReadError -> stringResource(Res.string.error_repository_read_error, this.message)
         is StashChangesError -> when (this) {
             StashChangesError.NoDataToStash -> stringResource(Res.string.error_stash_no_data)
+            is StashChangesError.StagedChangesOverlap -> stringResource(
+                Res.string.error_stash_staged_changes_overlap,
+                this.paths.joinToString(", "),
+            )
         }
 
         is OpenRepoError -> when (this) {

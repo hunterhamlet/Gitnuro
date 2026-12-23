@@ -174,7 +174,8 @@ fun Menu(
             keybinding = if (enableStash) KeybindingOption.STASH.keyBinding else null,
             onClick = { viewModel.stash() },
             extendedListItems = stashContextMenuItems(
-                onStashWithMessage = onStashWithMessage
+                onStashWithMessage = onStashWithMessage,
+                onStashAll = { viewModel.stashAll() },
             )
         )
 

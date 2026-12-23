@@ -381,6 +381,7 @@ fun AppTab(
                             val viewModel = tabViewModel(entry) { it.stashWithMessageViewModel() }
                             StashWithMessageDialog(
                                 viewModel = viewModel,
+                                paths = entry.paths,
                                 onDismiss = { backStack.removeLastOrNull() },
                             )
                         }

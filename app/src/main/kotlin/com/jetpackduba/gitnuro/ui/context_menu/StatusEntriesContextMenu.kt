@@ -12,6 +12,7 @@ fun statusEntryContextMenuItems(
     entryType: EntryType,
     onReset: () -> Unit,
     onDelete: () -> Unit = {},
+    onStash: () -> Unit,
     onBlame: () -> Unit,
     onHistory: () -> Unit,
     onCopyFilePath: (relative: Boolean) -> Unit,
@@ -52,6 +53,12 @@ fun statusEntryContextMenuItems(
         }
 
         addContextMenu(
+            composableLabel = { stringResource(Res.string.status_entries_context_menu_stash_file) },
+            icon = { painterResource(Res.drawable.stash) },
+            onClick = onStash,
+        )
+
+        addContextMenu(
             composableLabel = { stringResource(Res.string.status_entries_context_menu_open_file_in_folder) },
             icon = { painterResource(Res.drawable.folder_open) },
             onClick = onOpenFileInFolder,
@@ -84,6 +91,7 @@ fun statusEntriesContextMenuItems(
     onDiscard: () -> Unit,
     onStageSelected: () -> Unit,
     onUnstageSelected: () -> Unit,
+    onStashSelected: () -> Unit,
     onCopyFilesPath: (relative: Boolean) -> Unit,
 ): List<ContextMenuElement> {
     return mutableListOf<ContextMenuElement>().apply {
@@ -111,6 +119,17 @@ fun statusEntriesContextMenuItems(
                 onClick = onStageSelected,
             )
         }
+
+        addContextMenu(
+            composableLabel = {
+                stringResource(
+                    Res.string.status_entries_context_menu_stash_multiple_files,
+                    selectedEntriesCount,
+                )
+            },
+            icon = { painterResource(Res.drawable.stash) },
+            onClick = onStashSelected,
+        )
 
         addContextMenu(
             composableLabel = {
