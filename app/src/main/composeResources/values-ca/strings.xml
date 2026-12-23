@@ -45,7 +45,7 @@
     <string name="menu_branch">Branca</string>
     <string name="menu_branch_tooltip">Crear una nova branca</string>
     <string name="menu_stash">Desar</string>
-    <string name="menu_stash_tooltip">Desa els canvis pendents de commit</string>
+    <string name="menu_stash_tooltip">Desa a l'stash els canvis preparats (o tots si no n'hi ha cap de preparat)</string>
     <string name="menu_stash_tooltip_disabled">Modifica algun fitxer per poder fer un desat dels canvis</string>
     <string name="menu_pop_stash">Recuperar</string>
     <string name="menu_pop_stash_tooltip">Recuperar els últims canvis desats</string>
@@ -405,4 +405,6 @@
     <string name="status_entries_context_menu_stash_multiple_files">Desa %1$s fitxers a l'stash</string>
     <string name="status_dir_entries_context_menu_stash_changes">Desa els canvis del directori a l'stash</string>
     <string name="stash_with_message_dialog_subtitle_paths">Desa a l'stash només els canvis seleccionats (%1$s). El missatge és opcional</string>
+    <string name="error_stash_staged_changes_overlap">Alguns fitxers tenen canvis preparats i no preparats a les mateixes línies. Desa-ho tot a l'stash o prepara/desprepara aquests canvis primer: %1$s</string>
+    <string name="stash_context_menu_stash_all">Desar tots els canvis, preparats o no</string>
 </resources>

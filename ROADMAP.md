@@ -15,7 +15,8 @@ Meta: llevar Gitnuro a lo que ofrece GitKraken, empezando por las versiones en l
 Para el día a día y para el trabajo con agentes. Hoy Gitnuro siempre manda todos los cambios al stash.
 - [x] Stash solo de los archivos seleccionados (también por carpeta, con mensaje opcional)
 - [ ] Stash de hunks o líneas específicas
-- [ ] Stash solo de lo que está en stage (o dejando el stage intacto)
+- [x] Stash solo de lo que está en stage: es el comportamiento del botón Stash (si no hay nada en stage, guarda todo)
+- [ ] Stash dejando el stage intacto (keep index)
 - [ ] Mostrar en cada stash de qué rama y worktree viene (Git comparte la lista de stashes entre todos los worktrees)
 - [ ] Filtrar la lista de stashes por el worktree o la rama actual
 
