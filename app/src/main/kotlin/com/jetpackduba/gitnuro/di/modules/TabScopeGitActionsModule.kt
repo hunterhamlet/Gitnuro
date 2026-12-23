@@ -406,6 +406,10 @@ interface TabScopeGitActionsModule {
 
     @Binds
     @TabScope
+    fun bindsStashPathsGitAction(action: StashPathsGitAction): IStashPathsGitAction
+
+    @Binds
+    @TabScope
     fun bindsSyncSubmoduleGitAction(action: SyncSubmoduleGitAction): ISyncSubmoduleGitAction
 
     @Binds

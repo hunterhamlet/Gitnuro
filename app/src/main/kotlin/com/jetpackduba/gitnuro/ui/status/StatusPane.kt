@@ -61,6 +61,7 @@ import org.jetbrains.compose.resources.stringResource
 fun StatusPane(
     statusState: StatusState,
     onAction: (StatusAction) -> Unit,
+    onStashPaths: (List<String>) -> Unit,
     onBlameFile: (String) -> Unit,
     onHistoryFile: (String) -> Unit,
 ) {
@@ -122,6 +123,7 @@ fun StatusPane(
                     onSearchFocused = { onAction(StatusAction.AddStagedSearchToCloseableView) },
                     onBlameFile = onBlameFile,
                     onHistoryFile = onHistoryFile,
+                    onStashPaths = onStashPaths,
                     onAction = { onAction(it) },
                 )
             }
@@ -140,6 +142,7 @@ fun StatusPane(
                     onSearchFocused = { onAction(StatusAction.AddUnstagedSearchToCloseableView) },
                     onBlameFile = onBlameFile,
                     onHistoryFile = onHistoryFile,
+                    onStashPaths = onStashPaths,
                     onAction = { onAction(it) },
                 )
             }
@@ -210,6 +213,7 @@ fun ColumnScope.StatusChangesList(
     onSearchFocused: () -> Unit,
     onBlameFile: (String) -> Unit,
     onHistoryFile: (String) -> Unit,
+    onStashPaths: (List<String>) -> Unit,
     onAction: (StatusAction) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
@@ -247,6 +251,7 @@ fun ColumnScope.StatusChangesList(
         onSearchFocused = onSearchFocused,
         onBlameFile = onBlameFile,
         onHistoryFile = onHistoryFile,
+        onStashPaths = onStashPaths,
         onAction = onAction,
         onCopy = { relative, entries ->
             scope.launch {
@@ -271,6 +276,7 @@ fun ColumnScope.ChangesList(
     onSearchFocused: () -> Unit,
     onBlameFile: (String) -> Unit,
     onHistoryFile: (String) -> Unit,
+    onStashPaths: (List<String>) -> Unit,
     onAction: (StatusAction) -> Unit,
     onCopy: (relative: Boolean, entries: List<StatusEntry>) -> Unit,
 ) {
@@ -282,6 +288,7 @@ fun ColumnScope.ChangesList(
             onHistory = { onHistoryFile(statusEntry.filePath) },
             onReset = { onAction(StatusAction.Reset(statusEntry)) },
             onDelete = { onAction(StatusAction.Delete(statusEntry)) },
+            onStash = { onStashPaths(listOf(statusEntry.filePath)) },
             onOpenFileInFolder = { onAction(StatusAction.OpenInFolder(statusEntry.parentDirectoryPath)) },
             onCopyFilePath = { relative ->
                 onCopy(
@@ -299,6 +306,7 @@ fun ColumnScope.ChangesList(
             onDiscard = { onAction(StatusAction.DiscardSelected(entryType)) },
             onStageSelected = { onAction(StatusAction.SelectedEntriesAction(EntryType.UNSTAGED)) },
             onUnstageSelected = { onAction(StatusAction.SelectedEntriesAction(EntryType.STAGED)) },
+            onStashSelected = { onStashPaths(selectedEntries.map { it.statusEntry.filePath }) },
             onCopyFilesPath = { relative ->
                 onCopy(
                     relative,
@@ -372,6 +380,7 @@ fun ColumnScope.ChangesList(
                         entryType = entryType,
                         onStageChanges = { onAction(StatusAction.DirectoryAction(dir.fullPath, entryType)) },
                         onDiscardDirectoryChanges = {},
+                        onStashDirectory = { onStashPaths(listOf(dir.fullPath)) },
                     )
                 },
             )

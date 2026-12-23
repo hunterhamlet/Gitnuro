@@ -1,20 +1,21 @@
 package com.jetpackduba.gitnuro.ui.dialogs
 
 import com.jetpackduba.gitnuro.TabViewModel
-import com.jetpackduba.gitnuro.domain.usecases.ResetBranchUseCase
-import com.jetpackduba.gitnuro.domain.usecases.ResetType
 import com.jetpackduba.gitnuro.domain.usecases.StashChangesUseCase
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
-import dagger.assisted.AssistedInject
-import org.eclipse.jgit.revwalk.RevCommit
+import com.jetpackduba.gitnuro.domain.usecases.StashPathsUseCase
 import javax.inject.Inject
 
 class StashWithMessageViewModel @Inject constructor(
     private val stashChangesUseCase: StashChangesUseCase,
+    private val stashPathsUseCase: StashPathsUseCase,
 ) : TabViewModel() {
 
-    fun stash(message: String) {
-        stashChangesUseCase(message)
+    /** [paths] null stashes every change, otherwise only those paths */
+    fun stash(message: String, paths: List<String>?) {
+        if (paths == null) {
+            stashChangesUseCase(message)
+        } else {
+            stashPathsUseCase(paths, message)
+        }
     }
 }

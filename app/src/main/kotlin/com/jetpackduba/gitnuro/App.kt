@@ -97,7 +97,8 @@ sealed interface Screen : NavKey {
     data object QuickActions : Screen
     data object SignOffData : Screen
     data object Author : Screen
-    data object StashWithMessage : Screen
+    /** [paths] null stashes every change, otherwise only those paths */
+    data class StashWithMessage(val paths: List<String>? = null) : Screen
     data class CommitAuthor(val authorInfo: AuthorInfo) : Screen
     data class DeleteBranchConfirmation(val branches: List<Branch>) : Screen
 }
