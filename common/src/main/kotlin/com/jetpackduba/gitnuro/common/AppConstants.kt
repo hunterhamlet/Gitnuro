@@ -21,7 +21,7 @@ object AppConstants {
     const val APP_NAME = "Gitnuro"
     const val APP_DESCRIPTION =
         "Gitnuro is a Git client that allows you to manage multiple repositories with a modern experience and live visual representation of your repositories' state."
-    const val APP_VERSION = "2.1"
+    const val APP_VERSION = "1.0.0-alpha" // Fork version, based on upstream Gitnuro 2.1
 
     // Upstream version code. Keep it in sync with upstream: it drives the settings migrations (MigrationsManager)
     const val APP_VERSION_CODE = 29
